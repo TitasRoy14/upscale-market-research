@@ -357,7 +357,7 @@ export default function ReportPage() {
                 <h2 className="text-sm font-semibold text-foreground mb-4">
                   Table of Contents
                 </h2>
-                <nav className="space-y-1">
+                <nav className="max-h-[400px] overflow-y-auto px-4 py-2 space-y-1 no-scrollbar">
                   {dynamicToc.map((item) => (
                     <a
                       key={item.id}
