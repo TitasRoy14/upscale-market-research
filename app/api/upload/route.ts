@@ -101,9 +101,7 @@ export async function POST(req: Request) {
     }
 
     const timestamp = Date.now();
-    const finalName = filename.includes(fileType)
-      ? `${timestamp}-${filename}`
-      : `${timestamp}-${filename}${fileType}`;
+    const finalName = `${timestamp}-${filename}`;
 
     const buffer = Buffer.from(await req.arrayBuffer());
     await writeFile(join(uploadDir, finalName), buffer);
