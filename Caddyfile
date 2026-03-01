@@ -1,4 +1,10 @@
 :80 {
+
+    handle /uploads/* {
+        root * /var/uploads
+        file_server
+    }
+
     handle {
         reverse_proxy market-app-service:3000 {
             header_up Host {host}
