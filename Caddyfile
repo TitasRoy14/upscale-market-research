@@ -1,7 +1,7 @@
 :80 {
-
     handle /uploads/* {
-        root * /var/
+        uri strip_prefix /uploads
+        root * /var/uploads
         file_server
     }
 
