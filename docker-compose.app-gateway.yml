@@ -9,7 +9,7 @@ services:
       - '--log.level=DEBUG'
       - '--providers.docker=true'
       - '--providers.docker.exposedbydefault=false'
-      - '--entrypoints.traefik.address=:3000'
+      - '--entrypoints.traefik.address=:8080'
       - '--entrypoints.web.address=:80'
       - '--entrypoints.websecure.address=:443'
       - '--certificatesresolvers.cert-resolver.acme.httpchallenge=true'
@@ -23,7 +23,7 @@ services:
       - './certificates/letsencrypt:/letsencrypt'
     labels:
       traefik.enable: true
-      traefik.port: 3000
+      traefik.port: 8080
       traefik.http.routers.api.entrypoints: 'websecure'
       traefik.http.routers.api.service: 'api@internal'
       traefik.http.routers.api.tls: 'true'
