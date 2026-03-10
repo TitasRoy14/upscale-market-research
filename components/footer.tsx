@@ -12,15 +12,18 @@ import {
   Search,
   Shield,
   Award,
+  CheckCircle2,
   Quote,
   BarChart3,
   Users,
   Globe,
-  CheckCircle2,
   Zap,
   Clock,
   FileText,
   Building2,
+  Microscope,
+  Target,
+  Sparkles,
 } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -40,7 +43,7 @@ const testimonials = [
     company: "Fortune 500 Pharma",
     avatar: "SC",
     rating: 5,
-    text: "The depth of analysis in their healthcare market reports directly influenced our $200M expansion into Southeast Asia. The ROI was immediate — we avoided two markets that would have underperformed and doubled down where the data pointed.",
+    text: "Their healthcare intelligence directly shaped our $200M APAC expansion. We avoided two underperforming markets and doubled down where the data pointed. Immediate ROI.",
     metric: "$200M",
     metricLabel: "Expansion guided",
   },
@@ -50,17 +53,17 @@ const testimonials = [
     company: "Global Automotive Group",
     avatar: "MW",
     rating: 5,
-    text: "We evaluated six research providers before choosing Gauge. Their EV market intelligence was leagues ahead — granular, timely, and backed by primary research. Our board now treats their quarterly reports as essential reading.",
+    text: "We evaluated six research providers. Their EV market data was leagues ahead — granular, timely, backed by primary research. Our board now treats their quarterly reports as essential reading.",
     metric: "6x",
     metricLabel: "More accurate forecasts",
   },
   {
     name: "Priya Kapoor",
-    title: "Director, Corporate Development",
+    title: "Director, Corp Dev",
     company: "Leading Fintech Unicorn",
     avatar: "PK",
     rating: 5,
-    text: "Their custom research on embedded finance helped us identify an underserved $8B segment before our competitors even noticed. The analyst team's responsiveness alone justified the investment many times over.",
+    text: "Their custom research on embedded finance helped us identify an $8B underserved segment before competitors noticed. The analyst team's responsiveness alone justified the investment.",
     metric: "$8B",
     metricLabel: "Opportunity identified",
   },
@@ -122,11 +125,11 @@ export function Footer({ visibleElements }: FooterProps) {
               Trusted Worldwide
             </Badge>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#28305F] tracking-tight mb-4">
-              Powering Decisions for{" "}
-              <span className="text-gradient-mi">Industry Leaders</span>
+              Helping Global Leaders{" "}
+              <span className="text-gradient-mi">Succeed</span>
             </h2>
             <p className="text-[#28305F]/50 text-lg max-w-2xl mx-auto">
-              Over 500 Fortune-listed companies and 2,000+ enterprises rely on our intelligence to navigate complex markets
+              Actionable insights, tailored research, and data-driven strategies powering decisions for 2,000+ enterprises worldwide
             </p>
           </div>
 
@@ -139,7 +142,6 @@ export function Footer({ visibleElements }: FooterProps) {
             }`}
           >
             <div className="relative overflow-hidden py-8">
-              {/* Fade edges */}
               <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10" />
               <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
@@ -176,9 +178,8 @@ export function Footer({ visibleElements }: FooterProps) {
         </div>
       </section>
 
-      {/* === TESTIMONIALS: Enterprise Social Proof === */}
+      {/* === TESTIMONIALS === */}
       <section className="py-16 md:py-24 bg-gradient-to-br from-[#28305F] via-[#1A2040] to-[#28305F] relative overflow-hidden">
-        {/* Ambient lighting */}
         <div className="absolute top-20 left-20 w-96 h-96 bg-[#2C8EBF]/[0.06] rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-20 w-80 h-80 bg-[#1BA5D0]/[0.04] rounded-full blur-3xl" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#2C8EBF]/20 to-transparent" />
@@ -204,7 +205,6 @@ export function Footer({ visibleElements }: FooterProps) {
             </p>
           </div>
 
-          {/* Testimonial Cards */}
           <div
             id="testimonials-content"
             data-animate
@@ -222,25 +222,21 @@ export function Footer({ visibleElements }: FooterProps) {
                   onClick={() => setActiveTestimonial(index)}
                 >
                   <CardContent className="p-6 md:p-8 flex flex-col h-full">
-                    {/* Rating */}
                     <div className="flex items-center gap-1 mb-5">
                       {[...Array(testimonial.rating)].map((_, i) => (
                         <Star key={i} className="h-4 w-4 fill-[#FFB800] text-[#FFB800]" />
                       ))}
                     </div>
 
-                    {/* Quote */}
                     <p className="text-[#AAC8E0]/70 text-sm md:text-base leading-relaxed flex-grow mb-6">
                       &ldquo;{testimonial.text}&rdquo;
                     </p>
 
-                    {/* Impact Metric */}
                     <div className="bg-gradient-to-r from-[#2C8EBF]/10 to-[#1BA5D0]/10 border border-[#2C8EBF]/15 rounded-xl p-4 mb-6">
                       <div className="text-2xl font-bold text-[#1BA5D0]">{testimonial.metric}</div>
                       <div className="text-xs text-[#AAC8E0]/50">{testimonial.metricLabel}</div>
                     </div>
 
-                    {/* Author */}
                     <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
                       <div className="w-11 h-11 bg-gradient-to-br from-[#2C8EBF] to-[#1BA5D0] rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-[#2C8EBF]/20">
                         {testimonial.avatar}
@@ -279,126 +275,6 @@ export function Footer({ visibleElements }: FooterProps) {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* === POINT OF VIEW: Thought Leadership === */}
-      <section className="py-16 md:py-24 bg-[#F4F7FB] relative overflow-hidden">
-        <div className="absolute top-1/2 left-0 w-96 h-96 -translate-y-1/2 bg-[#2C8EBF]/[0.03] rounded-full blur-3xl" />
-
-        <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div
-            id="pov-header"
-            data-animate
-            className={`text-center mb-14 transition-all duration-1000 ${
-              visibleElements.has("pov-header") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <Badge className="bg-[#FF6B35]/10 text-[#FF6B35] border border-[#FF6B35]/20 px-4 py-1.5 rounded-full font-medium text-sm mb-5 inline-flex items-center">
-              <Zap className="h-3.5 w-3.5 mr-2" />
-              Thought Leadership
-            </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#28305F] tracking-tight mb-4">
-              Our <span className="text-gradient-mi">Point of View</span>
-            </h2>
-            <p className="text-[#28305F]/50 text-lg max-w-2xl mx-auto">
-              Expert analysis on the trends reshaping global markets
-            </p>
-          </div>
-
-          <Card
-            id="pov-content"
-            data-animate
-            className={`bg-white shadow-lg border border-[#D6E3EF]/60 rounded-2xl hover:shadow-xl transition-all duration-1000 delay-300 overflow-hidden ${
-              visibleElements.has("pov-content") ? "opacity-100 scale-100" : "opacity-0 scale-95"
-            }`}
-          >
-            <div className="h-1 bg-gradient-to-r from-[#2C8EBF] via-[#1BA5D0] to-[#FF6B35]" />
-            <CardContent className="p-6 md:p-10">
-              <div className="grid lg:grid-cols-3 gap-8 items-center">
-                <div className="lg:col-span-2 space-y-5">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <Badge className="bg-[#1BA5D0]/10 text-[#1BA5D0] border border-[#1BA5D0]/20 px-3 py-1 rounded-full font-medium text-sm">
-                      Market Analysis
-                    </Badge>
-                    <Badge className="bg-[#FF6B35]/10 text-[#FF6B35] border border-[#FF6B35]/20 px-3 py-1 rounded-full font-medium text-sm">
-                      Featured
-                    </Badge>
-                  </div>
-                  <h3 className="text-xl md:text-3xl font-bold text-[#28305F] leading-tight tracking-tight">
-                    NVIDIA Hits $4T — Is Your Business Ready for the AI Power Shift?
-                  </h3>
-                  <p className="text-[#28305F]/55 leading-relaxed text-base md:text-lg">
-                    Discover what's fuelling NVIDIA's meteoric rise and how it's reshaping entire industries.
-                    Our CEO breaks down the implications for your market strategy, backed by proprietary data
-                    and primary research across 14 industry verticals.
-                  </p>
-
-                  {/* Author + Meta */}
-                  <div className="flex items-center gap-4 pt-2 flex-wrap">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 bg-gradient-to-br from-[#28305F] to-[#2C8EBF] rounded-full flex items-center justify-center text-white text-xs font-bold ring-2 ring-[#2C8EBF]/20">
-                        OG
-                      </div>
-                      <div>
-                        <div className="text-sm font-semibold text-[#28305F]">Oliver Guirdham</div>
-                        <div className="text-xs text-[#28305F]/40">CEO & Founder</div>
-                      </div>
-                    </div>
-                    <Separator orientation="vertical" className="h-8 bg-[#D6E3EF] hidden sm:block" />
-                    <div className="flex items-center gap-4 text-xs text-[#28305F]/40">
-                      <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />5 min read</span>
-                      <span className="flex items-center gap-1.5"><FileText className="h-3.5 w-3.5" />March 2026</span>
-                    </div>
-                  </div>
-
-                  <Button className="bg-gradient-to-r from-[#2C8EBF] to-[#1BA5D0] hover:from-[#2478A3] hover:to-[#1590B8] text-white px-8 py-3 rounded-xl font-semibold shadow-lg shadow-[#2C8EBF]/20 hover:shadow-xl transition-all duration-300 hover:scale-[1.03] text-sm md:text-base group mt-2">
-                    Read Full Analysis
-                    <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </div>
-
-                {/* Visual Widget */}
-                <div className="space-y-4 hidden lg:block">
-                  <div className="bg-gradient-to-br from-[#28305F] to-[#1A2040] rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-[#2C8EBF]/10 rounded-full blur-2xl" />
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs text-[#AAC8E0]/50 font-medium uppercase tracking-wider">Market Cap</span>
-                        <div className="flex items-center gap-1 text-[#4ADE80] text-xs font-semibold">
-                          <TrendingUp className="h-3 w-3" /> +12.4%
-                        </div>
-                      </div>
-                      <div className="text-4xl font-black tracking-tight mb-1">$4.0T</div>
-                      <div className="text-sm text-[#AAC8E0]/60">NVIDIA Corporation</div>
-
-                      {/* Mini chart visualization */}
-                      <div className="mt-5 flex items-end gap-1 h-16">
-                        {[30, 45, 38, 52, 48, 62, 58, 75, 70, 85, 80, 95].map((height, i) => (
-                          <div
-                            key={i}
-                            className="flex-1 rounded-sm bg-gradient-to-t from-[#2C8EBF] to-[#1BA5D0] opacity-60 hover:opacity-100 transition-opacity"
-                            style={{ height: `${height}%` }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-white border border-[#D6E3EF]/60 rounded-xl p-4 text-center">
-                      <div className="text-xl font-bold text-[#28305F]">89%</div>
-                      <div className="text-xs text-[#28305F]/40 mt-0.5">AI Market Share</div>
-                    </div>
-                    <div className="bg-white border border-[#D6E3EF]/60 rounded-xl p-4 text-center">
-                      <div className="text-xl font-bold text-[#FF6B35]">$2.1T</div>
-                      <div className="text-xs text-[#28305F]/40 mt-0.5">AI TAM by 2030</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </section>
 
@@ -572,9 +448,9 @@ export function Footer({ visibleElements }: FooterProps) {
         <div className="absolute top-10 right-10 w-72 h-72 bg-[#2C8EBF]/[0.03] rounded-full blur-3xl" />
 
         <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
-            {/* Brand Column */}
-            <div className="space-y-6 lg:pr-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 md:gap-12">
+            {/* Brand — 4 cols */}
+            <div className="lg:col-span-4 space-y-5">
               <div className="space-y-3">
                 <div className="text-xl md:text-2xl font-bold tracking-tight">
                   <span className="text-white">Gauge</span>{" "}
@@ -582,16 +458,15 @@ export function Footer({ visibleElements }: FooterProps) {
                 </div>
                 <p className="text-[#AAC8E0]/40 leading-relaxed text-sm">
                   Empowering global enterprises with premium market intelligence,
-                  custom research, and data-driven strategic insights since 2015.
+                  custom research, and data-driven strategic insights.
                 </p>
               </div>
 
-              {/* Mini trust row */}
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5 text-xs text-[#AAC8E0]/30 bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-1.5">
+                <div className="flex items-center gap-1.5 text-[10px] text-[#AAC8E0]/30 bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-1.5">
                   <Shield className="h-3 w-3 text-[#2C8EBF]" /> ISO 27001
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-[#AAC8E0]/30 bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-1.5">
+                <div className="flex items-center gap-1.5 text-[10px] text-[#AAC8E0]/30 bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-1.5">
                   <CheckCircle2 className="h-3 w-3 text-[#2C8EBF]" /> GDPR
                 </div>
               </div>
@@ -610,10 +485,10 @@ export function Footer({ visibleElements }: FooterProps) {
               </div>
             </div>
 
-            {/* Services Column */}
-            <div className="space-y-5">
-              <h4 className="font-semibold text-base text-white tracking-wide uppercase text-[13px]">Services</h4>
-              <ul className="space-y-3">
+            {/* Services — 2 cols */}
+            <div className="lg:col-span-2 space-y-5">
+              <h4 className="text-xs font-semibold text-white/80 uppercase tracking-wider">Services</h4>
+              <ul className="space-y-2.5">
                 {["Market Research Reports", "Custom Research", "Consulting Services", "Data Analytics", "Competitive Intelligence"].map((item) => (
                   <li key={item}>
                     <Link
@@ -628,10 +503,10 @@ export function Footer({ visibleElements }: FooterProps) {
               </ul>
             </div>
 
-            {/* Company Column */}
-            <div className="space-y-5">
-              <h4 className="font-semibold text-base text-white tracking-wide uppercase text-[13px]">Company</h4>
-              <ul className="space-y-3">
+            {/* Company — 2 cols */}
+            <div className="lg:col-span-2 space-y-5">
+              <h4 className="text-xs font-semibold text-white/80 uppercase tracking-wider">Company</h4>
+              <ul className="space-y-2.5">
                 {["About Us", "Our Methodology", "Contact", "Careers", "Press & Media", "Partners"].map((item) => (
                   <li key={item}>
                     <Link
@@ -646,33 +521,32 @@ export function Footer({ visibleElements }: FooterProps) {
               </ul>
             </div>
 
-            {/* Contact Column */}
-            <div className="space-y-5">
-              <h4 className="font-semibold text-base text-white tracking-wide uppercase text-[13px]">Get in Touch</h4>
-              <div className="space-y-4">
+            {/* Contact + Newsletter — 4 cols */}
+            <div className="lg:col-span-4 space-y-5">
+              <h4 className="text-xs font-semibold text-white/80 uppercase tracking-wider">Get in Touch</h4>
+              <div className="space-y-3">
                 {[
                   { icon: Mail, text: "info@gaugemarketresearch.org" },
                   { icon: Phone, text: "+1 (555) 123-4567" },
-                  { icon: MapPin, text: "London, UK | New York, USA" },
-                ].map((contact, i) => (
-                  <div key={i} className="flex items-center text-sm group hover:text-[#AAC8E0]/70 text-[#AAC8E0]/40 transition-colors duration-300">
-                    <div className="p-1.5 bg-[#2C8EBF]/8 rounded-lg mr-3 group-hover:bg-[#2C8EBF]/15 transition-colors duration-300">
-                      <contact.icon className="h-3.5 w-3.5 text-[#2C8EBF]" />
+                  { icon: MapPin, text: "London, UK · New York, USA" },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2.5 text-sm text-[#AAC8E0]/40 group hover:text-[#AAC8E0]/70 transition-colors duration-200">
+                    <div className="p-1.5 bg-[#2C8EBF]/8 rounded-lg group-hover:bg-[#2C8EBF]/15 transition-colors duration-200">
+                      <item.icon className="h-3.5 w-3.5 text-[#2C8EBF]" />
                     </div>
-                    <span className="break-all">{contact.text}</span>
+                    <span className="break-all">{item.text}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Newsletter mini */}
-              <div className="mt-6 p-4 bg-white/[0.03] border border-white/[0.06] rounded-xl">
-                <div className="text-xs font-semibold text-white mb-2">Stay Updated</div>
-                <div className="text-xs text-[#AAC8E0]/30 mb-3">Get weekly market insights in your inbox</div>
+              <div className="p-4 bg-white/[0.03] border border-white/[0.05] rounded-xl mt-4">
+                <p className="text-xs font-semibold text-white mb-1">Weekly Market Brief</p>
+                <p className="text-[10px] text-[#AAC8E0]/25 mb-3">Curated insights from our research team, every Monday</p>
                 <div className="flex gap-2">
                   <input
                     type="email"
                     placeholder="Your email"
-                    className="flex-1 bg-white/[0.05] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white placeholder:text-[#AAC8E0]/25 focus:outline-none focus:border-[#2C8EBF]/40"
+                    className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white placeholder:text-[#AAC8E0]/20 focus:outline-none focus:border-[#2C8EBF]/40 transition-colors duration-200"
                   />
                   <Button size="sm" className="bg-[#2C8EBF] hover:bg-[#2478A3] rounded-lg px-3 text-xs">
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -686,7 +560,7 @@ export function Footer({ visibleElements }: FooterProps) {
 
           <div className="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
             <p className="text-[#AAC8E0]/25 text-xs text-center lg:text-left">
-              &copy; 2026 Gauge Market Research. All rights reserved.
+              © 2026 Gauge Market Research. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center lg:justify-end gap-5 text-xs text-[#AAC8E0]/30">
               {["Privacy Policy", "Terms of Service", "Cookie Policy", "Sitemap"].map((link) => (

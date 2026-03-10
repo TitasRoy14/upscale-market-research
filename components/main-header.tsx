@@ -42,7 +42,7 @@ export function MainHeader() {
         <div className="flex justify-between items-center h-16 md:h-20 gap-2 md:gap-4">
           {/* Logo */}
           <Link
-            href="#"
+            href="/"
             className="flex items-center gap-2 group cursor-pointer flex-shrink-0 min-w-0"
           >
             <div className="relative">

@@ -51,22 +51,22 @@ export function HeroSection({ visibleElements }: HeroSectionProps) {
               </Badge>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
-                Quality & Trustworthy{" "}
+                Trusted Market Intelligence for{" "}
                 <span className="relative">
                   <span className="text-gradient-mi">
-                    Market Intelligence
+                    Smarter Business
                   </span>
                   <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none">
                     <path d="M2 8C50 2 100 2 150 6C200 10 250 4 298 8" stroke="#2C8EBF" strokeWidth="3" strokeLinecap="round" opacity="0.5"/>
                   </svg>
                 </span>{" "}
                 <br className="hidden md:block" />
-                You Can Trust!
+                Decisions
               </h1>
 
               <p className="text-lg md:text-xl text-[#AAC8E0]/80 leading-relaxed max-w-2xl">
-                Unlock actionable insights with our comprehensive research reports covering{" "}
-                <span className="text-[#1BA5D0] font-semibold">15,000+</span> markets worldwide.
+                Gain actionable insights from in-depth research across{" "}
+                <span className="text-[#1BA5D0] font-semibold">15,000+</span> global markets.
                 Data-driven decisions start here.
               </p>
             </div>

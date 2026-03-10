@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export function TopHeader() {
   return (
-    <div className="bg-gradient-to-r from-slate-800 to-slate-700 text-white py-3 shadow-lg">
+    <div className="bg-gradient-to-r from-[#1A2040] to-[#28305F] text-white py-3 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
         {/* Left side - hidden on mobile */}
         <div className="hidden md:block"></div>
@@ -14,21 +14,21 @@ export function TopHeader() {
         <div className="flex items-center space-x-2 sm:space-x-4 md:space-x-8 text-sm ml-auto">
           <Link
             href="/our-offerings"
-            className="hover:text-teal-300 transition-all duration-300 items-center group hidden xl:flex"
+            className="hover:text-[#1BA5D0] transition-all duration-300 items-center group hidden xl:flex"
           >
             <span className="truncate">Our Offerings</span>
             <ChevronRight className="h-3 w-3 ml-1 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
           </Link>
           <Link
             href="/about-us"
-            className="hover:text-teal-300 transition-all duration-300 items-center group hidden xl:flex"
+            className="hover:text-[#1BA5D0] transition-all duration-300 items-center group hidden xl:flex"
           >
             <span className="truncate">About Us</span>
             <ChevronRight className="h-3 w-3 ml-1 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
           </Link>
           <Link
             href="/contact"
-            className="hover:text-teal-300 transition-all duration-300 hidden lg:block"
+            className="hover:text-[#1BA5D0] transition-all duration-300 hidden lg:block"
           >
             <span className="truncate">Contact</span>
           </Link>
@@ -39,7 +39,7 @@ export function TopHeader() {
             />
             <Button
               size="sm"
-              className="h-7 w-7 p-0 bg-teal-600 hover:bg-teal-500 rounded-full transition-all duration-300 hover:scale-105 flex-shrink-0"
+              className="h-7 w-7 p-0 bg-[#2C8EBF] hover:bg-[#1BA5D0] rounded-full transition-all duration-300 hover:scale-105 flex-shrink-0"
             >
               <Search className="h-3 w-3" />
             </Button>
