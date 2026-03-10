@@ -5,8 +5,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
-  title: 'Upscale Research',
-  description: 'Upscale Research',
+  title: 'Gauge Market Research',
+  description: 'Gauge Market Research',
 };
 
 export default function RootLayout({
