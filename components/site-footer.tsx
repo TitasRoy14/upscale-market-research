@@ -71,7 +71,7 @@ export function SiteFooter() {
             <ul className="space-y-2.5">
               {[
                 { label: "About Us", href: "/about-us" },
-                { label: "Our Methodology", href: "#" },
+                { label: "Our Methodology", href: "/our-methodology" },
                 { label: "Contact", href: "/contact" },
                 { label: "Careers", href: "#" },
                 { label: "Press & Media", href: "#" },
@@ -96,8 +96,8 @@ export function SiteFooter() {
             <div className="space-y-3">
               {[
                 { icon: Mail, text: "info@gaugemarketresearch.org" },
-                { icon: Phone, text: "+1 (555) 123-4567" },
-                { icon: MapPin, text: "London, UK · New York, USA" },
+                { icon: Phone, text: "+91 70030 14596" },
+                { icon: MapPin, text: "96 Topsia Road kolkata-700039, West Bengal, India" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2.5 text-sm text-[#AAC8E0]/40 group hover:text-[#AAC8E0]/70 transition-colors duration-200">
                   <div className="p-1.5 bg-[#2C8EBF]/8 rounded-lg group-hover:bg-[#2C8EBF]/15 transition-colors duration-200">

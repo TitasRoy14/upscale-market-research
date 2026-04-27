@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { ReadonlyURLSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Pencil } from 'lucide-react';
+import { FolderOpen, ChevronRight } from 'lucide-react';
 
 type Category = {
   name: string;
@@ -29,56 +29,94 @@ export function CategorySidebar({
   category: Category;
   searchParams: ReadonlyURLSearchParams;
 }) {
-  const Icon = Pencil;
-  // const searchParams = useSearchParams();
   const selectedSub = searchParams.get('subcategory');
-  const color = 'text-blue-700';
-  const bgColor = 'bg-blue-50';
-  const borderColor = 'border-blue-200';
-  const hoverColor = 'hover:bg-blue-100';
 
   return (
-    <Card className="shadow-md">
-      <CardContent className="p-4 md:p-6">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-4">
-          <div className={`${bgColor} rounded-lg p-2`}>
-            <Icon className={`${color} h-5 w-5`} />
-          </div>
-          <div>
-            <h3 className={`font-semibold text-slate-800 leading-tight`}>
-              {category.name}
-            </h3>
-            <p className="text-xs text-slate-600">
-              {category.subCategory.length} subcategories
-            </p>
+    <Card className="shadow-sm border-slate-200 rounded-xl overflow-hidden bg-white">
+      <CardContent className="p-0">
+        {/* Header - Light Blue */}
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-blue-100 px-4 py-4">
+          <div className="flex items-center gap-3">
+            <div className="bg-white rounded-lg p-2 border border-blue-200 shadow-sm">
+              <FolderOpen className="h-5 w-5 text-[#3d5a99]" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-[#1e2a4a] leading-tight font-['Poppins',sans-serif]">
+                {category.name}
+              </h3>
+              <p className="text-xs text-slate-500">
+                {category.subCategory.length} subcategories
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Subcategories */}
         <nav
-          className="space-y-1.5 max-h-[60vh] overflow-auto no-scrollbar pr-1"
+          className="p-3 max-h-[60vh] overflow-auto no-scrollbar"
           aria-label={`${category.name} subcategories`}
         >
-          {category.subCategory.map((sub) => {
-            const selected = selectedSub === sub.slug;
-            return (
-              <Link
-                key={sub.id}
-                href={`?subcategory=${encodeURIComponent(sub.slug)}`}
-                aria-current={selected ? 'page' : undefined}
+          <div className="space-y-1">
+            {/* "All" option */}
+            <Link
+              href={`/category/${category.slug}`}
+              aria-current={!selectedSub ? 'page' : undefined}
+              className={cn(
+                'group flex items-center justify-between text-sm rounded-lg px-3 py-2.5 transition-all duration-200',
+                !selectedSub
+                  ? 'bg-blue-50 text-[#1e2a4a] border-l-3 border-[#3d5a99] font-medium'
+                  : 'text-slate-600 hover:text-[#1e2a4a] hover:bg-blue-50/50'
+              )}
+            >
+              <span>All Reports</span>
+              <ChevronRight 
                 className={cn(
-                  'block text-sm rounded-md px-2 py-2 transition-colors',
-                  'text-slate-700 hover:text-slate-900 hover:bg-slate-50',
-                  selected &&
-                    'bg-teal-50 text-teal-800 hover:text-teal-900 border-l-2 border-teal-500'
-                )}
-              >
-                <div className="truncate">{sub.name}</div>
-              </Link>
-            );
-          })}
+                  'h-4 w-4 transition-transform',
+                  !selectedSub ? 'text-[#3d5a99]' : 'text-slate-400 group-hover:text-[#3d5a99] group-hover:translate-x-0.5'
+                )} 
+              />
+            </Link>
+
+            {/* Divider */}
+            <div className="border-t border-slate-100 my-2" />
+
+            {/* Subcategory Links */}
+            {category.subCategory.map((sub) => {
+              const selected = selectedSub === sub.slug;
+              return (
+                    <Link
+  key={sub.id}
+  href={`?subcategory=${encodeURIComponent(sub.slug)}`}
+  aria-current={selected ? 'page' : undefined}
+  className={cn(
+    'group flex items-center justify-between text-sm rounded-lg px-3 py-2.5 transition-colors duration-300',
+    selected
+      ? 'bg-blue-50 text-[#1e2a4a] border-l-3 border-[#3d5a99] font-medium'
+      : 'text-slate-600 hover:text-[#1e2a4a] hover:bg-blue-50/50'
+  )}
+>
+  <span className="truncate">{sub.name}</span>
+
+  <ChevronRight
+    className={cn(
+      'h-4 w-4 flex-shrink-0 transform-gpu transition-[transform,opacity,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform',
+      selected
+        ? 'text-[#3d5a99] opacity-100 translate-x-0'
+        : 'text-slate-400 opacity-0 -translate-x-0.5 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#3d5a99] group-hover:delay-75'
+    )}
+  />
+</Link>
+              );
+            })}
+          </div>
         </nav>
+
+        {/* Footer Stats */}
+        <div className="border-t border-slate-100 px-4 py-3 bg-gradient-to-r from-blue-50/50 to-indigo-50/50">
+          <p className="text-xs text-slate-500 text-center">
+            Browse all <span className="font-semibold text-[#1e2a4a]">{category.subCategory.length}</span> segments
+          </p>
+        </div>
       </CardContent>
     </Card>
   );

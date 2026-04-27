@@ -2,7 +2,6 @@
 import { TopHeader } from '@/components/top-header';
 import { MainHeader } from '@/components/main-header';
 
-import { reportsCategories } from '@/data/reports-categories';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -15,11 +14,10 @@ import { CategorySidebar } from '@/components/category-sidebar';
 import { CategoryReportCard } from '@/components/category-report-card';
 import { Card, CardContent } from '@/components/ui/card';
 import { fetchReportsBySlug } from '@/lib/action';
-import { Suspense, use, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
-import z from 'zod';
 import { Report } from '@/lib/generated/prisma';
-import { Pencil } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 interface ReportGroup {
   report: Report[];
@@ -42,35 +40,19 @@ interface Category {
   }[];
 }
 
-function slugify(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
-
 function truncateToMaxWords(content: string, maxWords = 250) {
-  if (!content || typeof content !== 'string') {
-    return '';
-  }
-
+  if (!content || typeof content !== 'string') return '';
   const words = content.trim().split(/\s+/);
-
-  if (words.length <= maxWords) {
-    return content;
-  }
-
+  if (words.length <= maxWords) return content;
   return words.slice(0, maxWords).join(' ') + '...';
 }
 
 export default function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
   const searchParam = useSearchParams();
+
   const [reportsByCategory, setReportsByCategory] = useState<Report[]>([]);
-  const [reportsBySubCategory, setReportsBySubCategory] = useState<Report[]>(
-    []
-  );
+  const [reportsBySubCategory, setReportsBySubCategory] = useState<Report[]>([]);
   const [categoryDatas, setCategoryData] = useState<Category>(undefined!);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -79,47 +61,43 @@ export default function CategoryPage() {
   useEffect(() => {
     setIsLoading(true);
     async function fetchReports() {
-      const { categoryData, reports, reportsBySubCategory } =
-        await fetchReportsBySlug({
-          slug,
-          subSlug,
-        });
-      setReportsByCategory(reports?.report!);
-      setReportsBySubCategory(reportsBySubCategory!);
+      const { categoryData, reports, reportsBySubCategory } = await fetchReportsBySlug({
+        slug,
+        subSlug,
+      });
+
+      setReportsByCategory(reports?.report ?? []);
+      setReportsBySubCategory(reportsBySubCategory ?? []);
       setCategoryData(categoryData!);
-      // console.log({ reports, reportsBySubCategory, categoryData });
     }
 
     fetchReports().finally(() => setIsLoading(false));
   }, [slug]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
     async function fetchReports() {
-      const { reportsBySubCategory } = await fetchReportsBySlug({
-        slug,
-        subSlug,
-      });
-
-      setReportsBySubCategory(reportsBySubCategory!);
-
-      console.log({ reportsBySubCategory });
+      const { reportsBySubCategory } = await fetchReportsBySlug({ slug, subSlug });
+      setReportsBySubCategory(reportsBySubCategory ?? []);
     }
 
     fetchReports();
-  }, [searchParam, subSlug]);
+  }, [searchParam, subSlug, slug]);
 
   if (isLoading || categoryDatas === undefined) {
     return (
-      <main className="flex items-center justify-center min-h-screen px-4">
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-800 mb-2 flex items-center gap-1">
-          Just a moment
-          <span className="mt-2 flex gap-1">
-            <span className="w-2 h-2 bg-slate-800 rounded-full animate-bounce [animation-delay:0ms]"></span>
-            <span className="w-2 h-2 bg-slate-800 rounded-full animate-bounce [animation-delay:150ms]"></span>
-            <span className="w-2 h-2 bg-slate-800 rounded-full animate-bounce [animation-delay:300ms]"></span>
-          </span>
-        </h1>
+      <main className="flex items-center justify-center min-h-screen px-4 bg-[#F8FAFC]">
+        <div className="text-center space-y-4">
+          <div className="relative w-12 h-12 mx-auto">
+            <div className="absolute inset-0 rounded-full border-[3px] border-[#2C8EBF]/15" />
+            <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#2C8EBF] animate-spin" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-[#28305F] tracking-tight">Loading reports</h1>
+            <p className="text-sm text-[#28305F]/40 mt-1">Fetching the latest market intelligence</p>
+          </div>
+        </div>
       </main>
     );
   }
@@ -128,136 +106,129 @@ export default function CategoryPage() {
 
   if (category === null) {
     return (
-      <main className="max-w-3xl mx-auto px-4 py-16">
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-800 mb-2">
+      <main className="max-w-3xl mx-auto px-4 py-16 bg-slate-50 min-h-screen">
+        <h1 className="text-2xl md:text-3xl font-bold text-[#1e2a4a] mb-2 font-['Poppins',sans-serif]">
           Category not found
         </h1>
-        <p className="text-slate-600">
-          Please check the URL or choose a category from the homepage.
-        </p>
+        <p className="text-slate-600">Please check the URL or choose a category from the homepage.</p>
       </main>
     );
   }
 
   const categoryDesc = `Explore market intelligence across key segments in ${category.name}.`;
 
-  let allReports;
+  const allReports =
+    reportsBySubCategory && reportsBySubCategory.length > 0
+      ? reportsBySubCategory
+      : reportsByCategory;
 
-  if (!reportsBySubCategory) {
-    allReports = reportsByCategory;
-  } else {
-    allReports = reportsBySubCategory;
-  }
-
-  const featuredReports = allReports?.map((rep) => ({
-    id: rep.id, // Use the actual subcategory ID
-    title: `${rep.title}`,
-    subtitle: `${rep.content}`,
-    href: `/reports/${rep.slug}`, // More meaningful href
+  const featuredReports = allReports.map((rep) => ({
+    id: rep.id,
+    title: rep.title,
+    subtitle: rep.content,
+    href: `/reports/${rep.slug}`,
     slug: rep.slug,
     createdAt: rep.createdAt,
   }));
 
-  console.log(featuredReports);
-  // const featuredReports = categoryDatas?.subCategory
-  //   .slice(0, 8)
-  //   .map((sub, i: number) => ({
-  //     id: sub.id, // Use the actual subcategory ID
-  //     title: `${sub.name} Market Report`,
-  //     subtitle: `${categoryDatas.name}`,
-  //     href: `/reports/${categoryDatas.slug}/${sub.slug}`, // More meaningful href
-  //     slug: sub.slug,
-  //     createdAt: sub.createdAt,
-  //   }));
-
-  const Icon = Pencil;
-  const color = 'text-blue-700';
-  const bgColor = 'bg-blue-50';
-  const borderColor = 'border-blue-200';
-  const hoverColor = 'hover:bg-blue-100';
+  const Icon = FileText;
 
   return (
-    <>
-      <Suspense>
-        <TopHeader />
-        <MainHeader />
-        <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
-          {/* Breadcrumb */}
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/">Home</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/#reports">Reports</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{category.name}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+    <Suspense>
+      <TopHeader />
+      <MainHeader />
 
-          {/* Page Header: Category name + short description */}
-          <section className="mt-6 mb-8 md:mb-10">
-            <div className="flex items-start gap-3">
-              <div
-                className={`${bgColor} ${color} w-12 h-12 rounded-xl flex items-center justify-center`}
-              >
-                <Icon className="h-6 w-6" />
-              </div>
-              <div>
-                <h1 className="text-2xl md:text-4xl font-bold text-slate-800 text-balance">
-                  {category.name}
-                </h1>
-                <p className="text-slate-600 mt-2 text-pretty">
-                  {categoryDesc}
-                </p>
-              </div>
-            </div>
-          </section>
+      <main className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100/50">
+        <div className="bg-gradient-to-r from-[#1e2a4a] via-[#243457] to-[#2d3a5c] text-white">
+          <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+            <Breadcrumb className="mb-6">
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="/" className="text-slate-300 hover:text-white transition-colors duration-300">
+                    Home
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-slate-400" />
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="/#reports" className="text-slate-300 hover:text-white transition-colors duration-300">
+                    Reports
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-slate-400" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-white font-medium">{category.name}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
 
-          {/* Layout: Sidebar (left) + Main (right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 ">
-            {/* Left Sidebar: Category + Subcategories */}
+            <section>
+              <div className="flex items-start gap-4">
+                <div className="bg-white/10 backdrop-blur-sm w-14 h-14 rounded-xl flex items-center justify-center border border-white/20 shadow-sm">
+                  <Icon className="h-7 w-7 text-cyan-300" />
+                </div>
+                <div>
+                  <h1 className="text-2xl md:text-4xl font-bold text-white text-balance font-['Poppins',sans-serif] tracking-tight">
+                    {category.name}
+                  </h1>
+                  <p className="text-slate-300 mt-2 text-pretty text-base md:text-lg">{categoryDesc}</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 py-8 md:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <aside className="lg:col-span-3 h-fit">
-              <CategorySidebar category={category} searchParams={searchParam} />
+              <div className="bg-white rounded-2xl shadow-[0_8px_24px_rgba(15,23,42,0.06)] border border-slate-200/80 overflow-hidden">
+                <CategorySidebar category={category} searchParams={searchParam} />
+              </div>
             </aside>
 
-            {/* Main Content: Hero-like Featured Reports */}
             <section className="lg:col-span-9 h-fit">
-              <Card className=" bg-white">
-                <CardContent className="p-6 md:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
-                    <div>
-                      <h2 className="text-xl md:text-2xl font-semibold text-slate-800">
-                        Featured Reports
-                      </h2>
-                      <p className="text-slate-600 text-sm">
-                        Curated highlights for {category.name}. Browse all
-                        segments from the left.
-                      </p>
+              <Card className="bg-white border-slate-200/80 shadow-[0_8px_24px_rgba(15,23,42,0.06)] rounded-2xl overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="border-b border-slate-100 bg-slate-50/60 px-6 py-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                      <div>
+                        <h2 className="text-xl md:text-2xl font-semibold text-[#1e2a4a] font-['Poppins',sans-serif]">
+                          Featured Reports
+                        </h2>
+                        <p className="text-slate-500 text-sm mt-1">
+                          Curated highlights for {category.name}. Browse all segments from the sidebar.
+                        </p>
+                      </div>
+                      <span className="bg-[#1e2a4a] text-white text-xs font-medium px-3 py-1 rounded-full">
+                        {featuredReports.length} Reports
+                      </span>
                     </div>
                   </div>
 
-                  {/* Reports grid */}
-                  <div className="grid grid-cols-1 gap-4 md:gap-6">
-                    {featuredReports.map((r) => (
-                      <CategoryReportCard
-                        key={r.id}
-                        title={r.title}
-                        subtitle={truncateToMaxWords(r.subtitle, 50)}
-                        href={r.href}
-                      />
-                    ))}
+                  <div className="p-6">
+                    {featuredReports.length === 0 ? (
+                      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+                        <p className="text-[#1e2a4a] font-medium">No reports found for this subcategory.</p>
+                        <p className="text-sm text-slate-500 mt-1">Try a different category from the sidebar.</p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 gap-4">
+                        {featuredReports.map((r) => (
+                          <CategoryReportCard
+                          key={r.id}
+                          title={r.title}
+                          subtitle={truncateToMaxWords(r.subtitle, 250)}
+                          href={r.href}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
             </section>
           </div>
-        </main>
-      </Suspense>
-    </>
+        </div>
+      </main>
+    </Suspense>
   );
 }

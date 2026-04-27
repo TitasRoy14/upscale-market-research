@@ -9,6 +9,11 @@ import { StatisticsSection } from '@/components/statistics-section';
 import { Footer } from '@/components/footer';
 import { reportsCategories } from '@/data/reports-categories';
 import MainHeaderSkeleton from '@/components/main-header-skeleton';
+import { Badge } from '@/components/ui/badge';
+import {
+  Globe, TrendingUp, Layers, Database, Users, Target,
+  Shield, RefreshCw, CheckCircle2,
+} from 'lucide-react';
 
 export default function HomePage() {
   const [visibleElements, setVisibleElements] = useState<Set<string>>(
@@ -67,7 +72,6 @@ export default function HomePage() {
 
         const timer = setInterval(() => {
           step++;
-          // Ease-out exponential for ultra-smooth deceleration
           const progress = 1 - Math.pow(1 - step / steps, 4);
           const current = Math.floor(target * progress);
           if (step >= steps) {
@@ -91,33 +95,107 @@ export default function HomePage() {
         <MainHeader />
       </Suspense>
       <HeroSection visibleElements={visibleElements} />
+        <ReportsCategories
+        visibleElements={visibleElements}
+        reportsCategories={reportsCategories}
+      />
 
-      {/* Methodology micro-bar — builds instant trust */}
-      <section className="bg-[#28305F] py-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#28305F] via-[#1A2040] to-[#28305F]" />
+      {/* ═══════════════════════════════════════════════════════
+          INTELLIGENCE AT SCALE (replaces old trending card area)
+      ═══════════════════════════════════════════════════════ */}
+      <section className="relative bg-gradient-to-br from-[#28305F] via-[#1A2040] to-[#28305F] py-16 md:py-24 overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#2C8EBF]/15 to-transparent" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-[#2C8EBF]/[0.06] rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#1BA5D0]/[0.04] rounded-full blur-3xl" />
+
         <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="flex items-center justify-center gap-6 md:gap-12 flex-wrap text-xs md:text-sm text-[#AAC8E0]/60">
+          {/* Header */}
+          <div
+            id="scale-header"
+            data-animate
+            className={`text-center mb-12 md:mb-16 transition-all duration-1000 ${
+              visibleElements.has('scale-header')
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-8'
+            }`}
+          >
+            <Badge className="bg-white/[0.06] text-[#AAC8E0] border border-white/10 px-4 py-1.5 rounded-full font-medium text-sm mb-5 inline-flex items-center backdrop-blur-sm">
+              <Globe className="h-3.5 w-3.5 mr-2 text-[#1BA5D0]" />
+              Our Reach
+            </Badge>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+              Intelligence at{' '}
+              <span className="text-gradient-mi">Scale</span>
+            </h2>
+          </div>
+
+          {/* 6 Stat Cards */}
+          <div
+            id="scale-stats"
+            data-animate
+            className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10 transition-all duration-1000 delay-200 ${
+              visibleElements.has('scale-stats')
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-10'
+            }`}
+          >
             {[
-              { icon: "🔬", text: "Primary Research" },
-              { icon: "📊", text: "Quantitative Models" },
-              { icon: "🎯", text: "Expert Validation" },
-              { icon: "🌐", text: "Global Coverage" },
-              { icon: "🔒", text: "NDA Protected" },
-              { icon: "⚡", text: "Real-time Updates" },
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-2 whitespace-nowrap">
-                <span>{item.icon}</span>
-                <span>{item.text}</span>
+              { icon: TrendingUp, value: '7,800+', label: 'Research Reports', color: 'text-[#2C8EBF]', bg: 'bg-[#2C8EBF]/10' },
+              { icon: Globe, value: '31', label: 'Geographies', color: 'text-[#2C8EBF]', bg: 'bg-[#2C8EBF]/10' },
+              { icon: Layers, value: '14', label: 'Industries', color: 'text-[#2C8EBF]', bg: 'bg-[#2C8EBF]/10' },
+              { icon: Database, value: '770,000+', label: 'Data Points', color: 'text-[#FF6B35]', bg: 'bg-[#FF6B35]/10' },
+              { icon: Users, value: '2,400+', label: 'Enterprise Clients', color: 'text-[#2C8EBF]', bg: 'bg-[#2C8EBF]/10' },
+              { icon: Target, value: '120', label: 'Research Analysts', color: 'text-[#2C8EBF]', bg: 'bg-[#2C8EBF]/10' },
+            ].map((stat, i) => (
+              <div
+                key={i}
+                className="bg-white/[0.04] backdrop-blur-sm border border-white/[0.06] rounded-2xl p-5 text-center hover:bg-white/[0.07] hover:border-white/[0.12] transition-all duration-400 group"
+              >
+                <div
+                  className={`${stat.bg} p-2 rounded-xl w-fit mx-auto mb-3 group-hover:scale-110 transition-transform duration-300`}
+                >
+                  <stat.icon className={`h-5 w-5 ${stat.color}`} />
+                </div>
+                <div className="text-2xl md:text-3xl font-bold text-white tracking-tight mb-0.5">
+                  {stat.value}
+                </div>
+                <div className="text-xs text-[#AAC8E0]/45 font-medium">
+                  {stat.label}
+                </div>
               </div>
             ))}
+          </div>
+
+          {/* Bottom pills */}
+          <div
+            id="scale-pills"
+            data-animate
+            className={`flex items-center justify-center gap-4 md:gap-8 flex-wrap transition-all duration-1000 delay-300 ${
+              visibleElements.has('scale-pills')
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-6'
+            }`}
+          >
+            {['Primary Research', 'Peer-Reviewed', 'Quarterly Updates', '98% Accuracy'].map(
+              (pill) => (
+                <span
+                  key={pill}
+                  className="flex items-center gap-1.5 text-xs text-[#AAC8E0]/40 font-medium"
+                >
+                  <span className="w-1.5 h-1.5 bg-[#2C8EBF] rounded-full" />
+                  {pill}
+                </span>
+              )
+            )}
           </div>
         </div>
       </section>
 
-      <ReportsCategories
-        visibleElements={visibleElements}
-        reportsCategories={reportsCategories}
-      />
+ 
+
+      {/* ═══ EXISTING COMPONENTS (unchanged) ═══ */}
+
+    
       <StatisticsSection
         visibleElements={visibleElements}
         counters={counters}

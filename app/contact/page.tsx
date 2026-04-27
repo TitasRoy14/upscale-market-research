@@ -66,7 +66,7 @@ const faqs = [
   {
     question: "Can I speak to someone directly about my requirements?",
     answer:
-      "Yes, absolutely! You can call us at +1 (555) 123-4567 or fill out the contact form and our team will get back to you within 24 hours.",
+      "Yes, absolutely! You can call us at +91 70030 14596 or fill out the contact form and our team will get back to you within 24 hours.",
   },
 ]
 
@@ -241,18 +241,18 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-4">
                   <div>
-                    <h3 className="mb-2 font-semibold text-[#28305F]">Hyderabad, India</h3>
+                    <h3 className="mb-2 font-semibold text-[#28305F]">Kolkata, India</h3>
                     <p className="text-sm leading-relaxed text-[#28305F]/50">
-                      8th Floor, Raghavendra Summit,<br />
-                      Nanakramguda, Financial District, Gachibowli,<br />
-                      Hyderabad, Telangana - 500032
+                      96 Topsia Road Kolkata,
+                    <br />
+                    Kolkata, West Bengal-700039
                     </p>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-[#28305F]/50">
                     <div className="p-1.5 bg-[#2C8EBF]/8 rounded-lg">
                       <Phone className="h-3.5 w-3.5 text-[#2C8EBF]" />
                     </div>
-                    <span>Reach us at +1 (555) 123-4567</span>
+                    <span>Reach us at +91 70030 14596</span>
                   </div>
                 </div>
               </CardContent>

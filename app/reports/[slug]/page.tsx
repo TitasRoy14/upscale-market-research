@@ -647,18 +647,18 @@ export default function ReportPage() {
                 </p>
                 <div className="space-y-2">
                   <a
-                    href="mailto:info@upscaleresearch.com"
+                    href="mailto:info@gaugemarketresearch.org"
                     className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5 text-primary/60" />
-                    info@upscaleresearch.com
+                    info@gaugemarketresearch.org
                   </a>
                   <a
-                    href="tel:+1234567890"
+                    href="tel:+917003014596"
                     className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5 text-primary/60" />
-                    +1 (234) 567-890
+                    +91 70030 14596
                   </a>
                 </div>
                 <button className="w-full mt-3 px-3 py-2 border border-border rounded text-xs font-medium hover:bg-muted transition-colors">

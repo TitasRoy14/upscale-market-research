@@ -42,13 +42,11 @@ export function ContactInfo() {
               </div>
               <div className="space-y-4">
                 <div>
-                  <h3 className="mb-2 font-semibold text-card-foreground">Hyderabad, India</h3>
+                  <h3 className="mb-2 font-semibold text-card-foreground">Kolkata, India</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    8th Floor, Raghavendra Summit,
+                    96 Topsia Road Kolkata,
                     <br />
-                    Nanakramguda, Financial District, Gachibowli,
-                    <br />
-                    Hyderabad, Telangana - 500032
+                    Kolkata-700039, West Bengal
                   </p>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">

@@ -6,8 +6,6 @@ import {
   Phone,
   MapPin,
   Star,
-  ChevronLeft,
-  ChevronRight,
   TrendingUp,
   Search,
   Shield,
@@ -17,13 +15,9 @@ import {
   BarChart3,
   Users,
   Globe,
-  Zap,
   Clock,
-  FileText,
   Building2,
-  Microscope,
-  Target,
-  Sparkles,
+  RefreshCw,
 } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -67,13 +61,6 @@ const testimonials = [
     metric: "$8B",
     metricLabel: "Opportunity identified",
   },
-]
-
-const trustBadges = [
-  { icon: Shield, label: "ISO 27001 Certified", sublabel: "Data Security" },
-  { icon: Award, label: "Forrester Recognized", sublabel: "2024 Leader" },
-  { icon: CheckCircle2, label: "GDPR Compliant", sublabel: "Privacy First" },
-  { icon: Star, label: "4.9/5 on G2", sublabel: "Enterprise Reviews" },
 ]
 
 const clientLogos = [
@@ -156,30 +143,12 @@ export function Footer({ visibleElements }: FooterProps) {
                 ))}
               </div>
             </div>
-
-            {/* Trust Badges Row */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-              {trustBadges.map((badge, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-3 p-4 rounded-xl border border-[#D6E3EF]/60 bg-[#F4F7FB]/50 hover:bg-[#F4F7FB] hover:border-[#2C8EBF]/20 transition-all duration-300 group"
-                >
-                  <div className="p-2 bg-[#2C8EBF]/8 rounded-lg group-hover:bg-[#2C8EBF]/15 transition-colors duration-300">
-                    <badge.icon className="h-5 w-5 text-[#2C8EBF]" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[#28305F]">{badge.label}</div>
-                    <div className="text-xs text-[#28305F]/40">{badge.sublabel}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
       {/* === TESTIMONIALS === */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-[#28305F] via-[#1A2040] to-[#28305F] relative overflow-hidden">
+      {/* <section className="py-16 md:py-24 bg-gradient-to-br from-[#28305F] via-[#1A2040] to-[#28305F] relative overflow-hidden">
         <div className="absolute top-20 left-20 w-96 h-96 bg-[#2C8EBF]/[0.06] rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-20 w-80 h-80 bg-[#1BA5D0]/[0.04] rounded-full blur-3xl" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#2C8EBF]/20 to-transparent" />
@@ -253,7 +222,7 @@ export function Footer({ visibleElements }: FooterProps) {
             </div>
           </div>
 
-          {/* Impact Numbers Bar */}
+          
           <div
             id="impact-stats"
             data-animate
@@ -276,7 +245,9 @@ export function Footer({ visibleElements }: FooterProps) {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+
+
 
       {/* === SERVICES === */}
       <section className="py-16 md:py-24 bg-white relative overflow-hidden">
@@ -412,6 +383,75 @@ export function Footer({ visibleElements }: FooterProps) {
         </div>
       </section>
 
+            {/* ═══════════════════════════════════════════════════════
+          WHY CHOOSE US
+      ═══════════════════════════════════════════════════════ */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <div
+            id="why-choose"
+            data-animate
+            className={`grid lg:grid-cols-12 gap-8 md:gap-12 transition-all duration-1000 ${
+              visibleElements.has('why-choose')
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {/* Left text */}
+            <div className="lg:col-span-4 space-y-5">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#28305F] tracking-tight leading-tight">
+                Why Choose Us
+              </h2>
+              <p className="text-[#28305F]/50 text-base leading-relaxed">
+                We have highly skillful and competent industry experts who have
+                been transforming businesses through the power of knowledge. Our
+                priority is providing you with high quality data and information
+                and help you make informed business decisions.
+              </p>
+            </div>
+
+            {/* Right cards */}
+            <div className="lg:col-span-8 grid sm:grid-cols-3 gap-4">
+              {[
+                {
+                  title: 'Authentic Data and Information',
+                  description:
+                    'We extract data and information from highly reliable industry sources.',
+                  icon: Shield,
+                },
+                {
+                  title: 'Proactive Approach',
+                  description:
+                    'You can connect with our team of analysts 24×7. We provide you a customized product based on your needs.',
+                  icon: RefreshCw,
+                },
+                {
+                  title: 'Refund If You are Not Satisfied',
+                  description:
+                    'We refund your money in-case we fail to deliver what is promised or we do not meet the timelines.',
+                  icon: CheckCircle2,
+                },
+              ].map((card, i) => (
+                <div
+                  key={i}
+                  className="bg-[#28305F] rounded-2xl p-6 text-center hover:bg-[#1A2040] hover:shadow-xl hover:shadow-[#28305F]/10 hover:-translate-y-1 transition-all duration-400 group"
+                >
+                  <div className="p-3 bg-white/[0.06] rounded-xl w-fit mx-auto mb-4 group-hover:bg-white/[0.12] transition-colors duration-300">
+                    <card.icon className="h-6 w-6 text-[#2C8EBF]" />
+                  </div>
+                  <h3 className="text-sm font-bold text-white mb-2 tracking-tight">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-[#AAC8E0]/50 leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* === CTA BAND === */}
       <section className="py-16 md:py-20 bg-gradient-to-r from-[#2C8EBF] to-[#1BA5D0] relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
@@ -507,14 +547,21 @@ export function Footer({ visibleElements }: FooterProps) {
             <div className="lg:col-span-2 space-y-5">
               <h4 className="text-xs font-semibold text-white/80 uppercase tracking-wider">Company</h4>
               <ul className="space-y-2.5">
-                {["About Us", "Our Methodology", "Contact", "Careers", "Press & Media", "Partners"].map((item) => (
-                  <li key={item}>
+                {[
+                  { label: "About Us", href: "/about-us" },
+                  { label: "Our Methodology", href: "/our-methodology" },
+                  { label: "Contact", href: "/contact" },
+                  { label: "Careers", href: "#" },
+                  { label: "Press & Media", href: "#" },
+                  { label: "Partners", href: "#" },
+                ].map((item) => (
+                  <li key={item.label}>
                     <Link
-                      href="#"
+                      href={item.href}
                       className="text-[#AAC8E0]/40 hover:text-[#2C8EBF] transition-all duration-300 flex items-center group text-sm"
                     >
                       <ArrowRight className="h-3 w-3 mr-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[#2C8EBF]" />
-                      <span className="group-hover:translate-x-1 transition-transform duration-300">{item}</span>
+                      <span className="group-hover:translate-x-1 transition-transform duration-300">{item.label}</span>
                     </Link>
                   </li>
                 ))}
@@ -527,8 +574,8 @@ export function Footer({ visibleElements }: FooterProps) {
               <div className="space-y-3">
                 {[
                   { icon: Mail, text: "info@gaugemarketresearch.org" },
-                  { icon: Phone, text: "+1 (555) 123-4567" },
-                  { icon: MapPin, text: "London, UK · New York, USA" },
+                  { icon: Phone, text: "+91 70030 14596" },
+                  { icon: MapPin, text: "96 Topsia Road kolkata-700039, West Bengal, India" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-2.5 text-sm text-[#AAC8E0]/40 group hover:text-[#AAC8E0]/70 transition-colors duration-200">
                     <div className="p-1.5 bg-[#2C8EBF]/8 rounded-lg group-hover:bg-[#2C8EBF]/15 transition-colors duration-200">
