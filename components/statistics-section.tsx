@@ -1,86 +1,35 @@
-import { TrendingUp, Globe, Building2, Database } from "lucide-react"
-
 interface StatisticsSectionProps {
-  visibleElements: Set<string>
-  counters: {
-    reports: number
-    geographies: number
-    industries: number
-    datasets: number
-  }
+  visibleElements: Set<string>;
+  counters: { reports: number; geographies: number; industries: number; datasets: number };
 }
 
-export function StatisticsSection({ visibleElements, counters }: StatisticsSectionProps) {
+export function StatisticsSection({ counters }: StatisticsSectionProps) {
   const stats = [
-    {
-      icon: TrendingUp,
-      number: counters.reports.toLocaleString(),
-      suffix: "+",
-      label: "Research Reports",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      icon: Globe,
-      number: counters.geographies.toString(),
-      suffix: "+",
-      label: "Geographies",
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      icon: Building2,
-      number: counters.industries.toString(),
-      suffix: "",
-      label: "Industries",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-    },
-    {
-      icon: Database,
-      number: counters.datasets.toLocaleString(),
-      suffix: "",
-      label: "Datasets",
-      color: "text-orange-600",
-      bg: "bg-orange-50",
-    },
-  ]
+    { number: counters.reports.toLocaleString(), suffix: '+', label: 'Research reports' },
+    { number: counters.geographies.toString(), suffix: '', label: 'Geographies' },
+    { number: counters.industries.toString(), suffix: '', label: 'Industries' },
+    { number: counters.datasets.toLocaleString(), suffix: '+', label: 'Data points' },
+  ];
 
   return (
-    <section
-      id="stats-section"
-      data-animate
-      className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-white relative"
-    >
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-4">Trusted by Industry Leaders Worldwide</h2>
-          <p className="text-slate-600 text-base md:text-lg">Comprehensive data coverage across multiple dimensions</p>
+    <section id="stats-section" data-animate className="bg-foreground py-20 text-background md:py-24">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <div className="flex flex-col justify-between gap-5 border-b border-background/20 pb-10 md:flex-row md:items-end">
+          <div className="flex flex-col gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-background/70">The bigger picture</p>
+            <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">Intelligence at scale.</h2>
+          </div>
+          <p className="max-w-sm text-base leading-relaxed text-background/75">The depth of data you need to make decisions with confidence.</p>
         </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className={`text-center group hover:scale-105 transition-all duration-300 ${
-                visibleElements.has("stats-section") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div
-                className={`${stat.bg} ${stat.color} w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-all duration-300`}
-              >
-                <stat.icon className="h-6 w-6 md:h-8 md:w-8" />
-              </div>
-              <div className="text-2xl md:text-4xl font-bold text-slate-800 mb-2">
-                {stat.number}
-                <span className={stat.color}>{stat.suffix}</span>
-              </div>
-              <div className="text-slate-600 font-medium text-sm md:text-base">{stat.label}</div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col gap-2">
+              <span className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">{stat.number}{stat.suffix}</span>
+              <span className="text-sm text-background/75">{stat.label}</span>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

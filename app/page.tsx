@@ -68,7 +68,7 @@ export default function HomePage() {
   }, [visibleElements]);
 
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
       <TopHeader />
       <Suspense fallback={<MainHeaderSkeleton />}>
         <MainHeader />

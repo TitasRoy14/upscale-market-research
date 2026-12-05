@@ -60,11 +60,8 @@ export function MobileMenu({ navigationData, onClose }: MobileMenuProps) {
   return (
     <div className="px-6 py-4 space-y-2">
       {/* Mobile Request Proposal Button */}
-      <Button
-        className="w-full bg-gradient-to-r from-teal-600 to-teal-700 text-white mb-4 sm:hidden"
-        onClick={onClose}
-      >
-        Request Proposal
+      <Button asChild className="mb-4 w-full bg-primary text-primary-foreground sm:hidden" onClick={onClose}>
+        <Link href="/request-proposal">Request Proposal</Link>
       </Button>
 
       {navigationData.map((item) => (

@@ -5,8 +5,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
-  title: 'Upscale Research',
-  description: 'Upscale Research',
+  title: 'Gauge Market Research | Intelligence for Better Decisions',
+  description: 'Explore market intelligence, research reports, and custom research solutions from Gauge Market Research.',
 };
 
 export default function RootLayout({
@@ -15,18 +15,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <head>
         <style>{`
 html {
   font-family: ${GeistSans.style.fontFamily};
-  --font-sans: ${GeistSans.variable};
-  --font-mono: ${GeistMono.variable};
+  --font-sans: ${GeistSans.style.fontFamily};
+  --font-mono: ${GeistMono.style.fontFamily};
 }
         `}</style>
       </head>
-      <body>{children}</body>
-      <Toaster position="top-center" />
+      <body className="font-sans">{children}<Toaster position="top-center" /></body>
     </html>
   );
 }
