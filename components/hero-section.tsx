@@ -16,7 +16,7 @@ export function HeroSection(_props: HeroSectionProps) {
             Intelligence for a changing world
           </div>
           <h1 className="max-w-3xl text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl xl:text-7xl">
-            Clarity for your <span className="text-primary">next big decision.</span>
+            Trusted market intelligence for <span className="text-primary">smarter decisions.</span>
           </h1>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
             Trusted market intelligence and in-depth research to help you see what&apos;s next, find opportunity, and move forward with confidence.

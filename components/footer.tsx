@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, ShieldCheck, MessagesSquare, CircleCheck } from 'lucide-react';
 
 interface FooterProps { visibleElements: Set<string> }
 
@@ -25,7 +25,23 @@ export function Footer(_props: FooterProps) {
           </div>
         </div>
       </section>
-      <section className="bg-secondary py-16 text-secondary-foreground md:py-20">
+      <section className="bg-secondary py-20 text-secondary-foreground md:py-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <div className="flex max-w-2xl flex-col gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Why Gauge</p>
+            <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">A research partner you can rely on.</h2>
+            <p className="leading-relaxed text-muted-foreground">Our industry experts bring together quality information and a proactive approach to help you make informed business decisions.</p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              { icon: ShieldCheck, title: 'Authentic data and information', description: 'We extract data and information from reliable industry sources.' },
+              { icon: MessagesSquare, title: 'A proactive approach', description: 'Connect with our analysts for research customized to your needs.' },
+              { icon: CircleCheck, title: 'Our commitment to you', description: 'We offer a refund if we fail to deliver what was promised or meet the agreed timelines.' },
+            ].map((item) => <div key={item.title} className="flex flex-col gap-4 rounded-lg border border-border bg-card p-6 text-card-foreground"><item.icon className="size-6 text-primary" aria-hidden="true" /><h3 className="text-lg font-semibold">{item.title}</h3><p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p></div>)}
+          </div>
+        </div>
+      </section>
+      <section className="bg-background py-16 text-foreground md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center md:px-10">
           <div className="flex max-w-2xl flex-col gap-3"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Let&apos;s talk</p><h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">Ready to make your next move?</h2><p className="leading-relaxed text-muted-foreground">Speak with our research advisors about the intelligence that fits your goals.</p></div>
           <Link href="/contact" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 self-start rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-foreground md:self-auto">Contact our team <ArrowRight className="size-4" /></Link>

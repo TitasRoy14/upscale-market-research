@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Menu } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Navigation } from './navigation';
@@ -15,9 +16,8 @@ export function MainHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 text-foreground backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
-        <Link href="/" aria-label="Gauge Market Research home" className="flex shrink-0 items-baseline gap-2 text-foreground">
-          <span className="text-2xl font-bold tracking-tight">gauge<span className="text-primary">.</span></span>
-          <span className="hidden text-xs font-semibold uppercase leading-tight tracking-[0.08em] text-muted-foreground sm:block">market<br />research</span>
+        <Link href="/" aria-label="Gauge Market Research home" className="flex shrink-0 items-center overflow-hidden">
+          <Image src="/images/gauge-logo.png" alt="Gauge Market Research" width={224} height={64} className="h-16 w-44 object-cover sm:w-56" priority />
         </Link>
         <Navigation />
         <div className="flex items-center gap-3">

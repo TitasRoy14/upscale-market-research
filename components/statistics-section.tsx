@@ -9,6 +9,8 @@ export function StatisticsSection({ counters }: StatisticsSectionProps) {
     { number: counters.geographies.toString(), suffix: '', label: 'Geographies' },
     { number: counters.industries.toString(), suffix: '', label: 'Industries' },
     { number: counters.datasets.toLocaleString(), suffix: '+', label: 'Data points' },
+    { number: '2,400', suffix: '+', label: 'Enterprise clients' },
+    { number: '120', suffix: '', label: 'Research analysts' },
   ];
 
   return (
@@ -21,7 +23,7 @@ export function StatisticsSection({ counters }: StatisticsSectionProps) {
           </div>
           <p className="max-w-sm text-base leading-relaxed text-background/75">The depth of data you need to make decisions with confidence.</p>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:grid-cols-3 xl:grid-cols-6">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2">
               <span className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">{stat.number}{stat.suffix}</span>

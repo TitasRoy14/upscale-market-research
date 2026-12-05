@@ -7,6 +7,7 @@ import { HeroSection } from '@/components/hero-section';
 import { ReportsCategories } from '@/components/reports-categories';
 import { StatisticsSection } from '@/components/statistics-section';
 import { Footer } from '@/components/footer';
+import { ClientLogosSection } from '@/components/client-logos-section';
 import { reportsCategories } from '@/data/reports-categories';
 import MainHeaderSkeleton from '@/components/main-header-skeleton';
 
@@ -82,6 +83,7 @@ export default function HomePage() {
         visibleElements={visibleElements}
         counters={counters}
       />
+      <ClientLogosSection visibleElements={visibleElements} />
       <Footer visibleElements={visibleElements} />
     </div>
   );
